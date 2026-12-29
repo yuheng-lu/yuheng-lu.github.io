@@ -26,8 +26,8 @@ const { school, link, degrees } = Astro.props;
   .school + .school { margin-top: clamp(var(--space-6), 9vh, 96px); }
   h3 {
     margin: 0 0 var(--space-2);
-    /* sized so the longest school name (27 letters) fills one line on wide screens */
-    font-size: clamp(30px, min(calc((100vw - 2 * var(--gutter)) / 15.6), 13svh), 150px);
+    /* sized so the longest school name (27 letters) fits one line; stays below the display names */
+    font-size: clamp(30px, min(calc((100vw - 2 * var(--gutter)) / 15.6), 13svh), 6rem);
     font-weight: 700;
     line-height: 1.12;
     letter-spacing: -0.03em;

@@ -9,7 +9,7 @@
      Display names fill the row, up to --display on wide screens. rem, so browser font settings apply. */
   --text: clamp(1.0625rem, 0.8rem + 0.8vw, 1.5rem);
   --title: clamp(1.5rem, 1.1rem + 1.2vw, 2.25rem);
-  --display: 13.5rem;
+  --display: clamp(9rem, 10vw, 12rem);
 
   /* Space: multiples of 8px. */
   --space-1: 8px;
