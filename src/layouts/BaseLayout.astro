@@ -31,7 +31,7 @@ const {
         const root = document.documentElement;
         root.classList.add("motion");
         // If the scripts never arrive, fall back to the plain page.
-        setTimeout(() => { if (!root.dataset.moving) root.classList.remove("motion"); }, 4000);
+        setTimeout(() => { if (!("moving" in root.dataset)) root.classList.remove("motion"); }, 4000);
       }
     </script>
   </head>

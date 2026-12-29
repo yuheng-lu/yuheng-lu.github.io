@@ -103,14 +103,6 @@ const experience = [
   </section>
 
   <section class="end" aria-label="links" data-end>
-    <svg class="sr-only" aria-hidden="true">
-      <!-- Blurs the discs together, then sharpens the edge, so they merge and split like liquid. -->
-      <filter id="liquid" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
-        <feGaussianBlur stdDeviation="16" />
-        <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10.5" />
-      </filter>
-    </svg>
-    <div class="liquid" aria-hidden="true"><span></span><span></span></div>
     <SocialLinks />
   </section>
 </BaseLayout>
@@ -154,47 +146,20 @@ const experience = [
   /* lets the last panel rest before it leaves */
   .stack::after { content: ""; display: block; height: var(--rest); }
 
-  /* One drop swells, stretches and splits into the two links. motion.ts drives --size, --split
-     and --logo; at their defaults everything is simply in place. */
+  /* The last page: just the two links. */
   .end {
-    --disc: clamp(120px, 17vw, 240px);
-    --icon: calc(var(--disc) * 0.5);
-    --shift: calc(var(--disc) * 0.64 * var(--split, 1));
-    display: grid;
-    place-items: center;
+    --icon: clamp(72px, 10vw, 144px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--icon) * 0.8);
     /* With the footer this is one screen (plus 1px for rounding), so the last job is fully gone.
        lvh, because mobile toolbars are collapsed by the time anyone gets here. */
     height: calc(100vh - var(--footer) + 1px);
     height: calc(100lvh - var(--footer) + 1px);
     padding-top: var(--footer);
-    overflow: clip;
   }
-  .liquid, .end > :global(a) { grid-area: 1 / 1; }
-  .liquid { display: grid; place-items: center; width: calc(var(--disc) * 2.8); height: calc(var(--disc) * 1.5); filter: url(#liquid); }
-  .liquid span {
-    grid-area: 1 / 1;
-    width: var(--disc);
-    height: var(--disc);
-    border-radius: 50%;
-    background: var(--paper);
-    translate: var(--shift);
-    transform: scale(var(--size, 1));
-    transition: scale var(--ease);
-  }
-  .liquid span:first-child, .end > :global(a:first-of-type) { --shift: calc(var(--disc) * -0.64 * var(--split, 1)); }
-  .end > :global(a) {
-    width: var(--disc);
-    height: var(--disc);
-    border-radius: 50%;
-    color: var(--ground);
-    transform: translateX(var(--shift));
-  }
-  .end > :global(a:focus-visible) { outline-color: var(--paper); }
-  .end > :global(a) :global(svg) { opacity: var(--logo, 1); }
-  @media (hover: hover) {
-    .end:has(> :global(a:first-of-type:hover)) .liquid span:first-child,
-    .end:has(> :global(a:last-of-type:hover)) .liquid span:last-child { scale: 1.08; }
-  }
+  @media (hover: hover) { .end > :global(a:hover) :global(svg) { scale: 1.08; } }
 
   @media (max-width: 760px) {
     h1 { font-size: calc((100vw - 2 * var(--gutter)) / 3.65); }

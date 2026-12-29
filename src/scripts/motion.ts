@@ -140,30 +140,8 @@ function start() {
     scrollTo({ top: natural });
   }));
 
-  // Last page: scrolling pulls one drop apart into two. It glides after the scroll and never overshoots.
+  // Tabbing to the links on the last page brings the whole page into view.
   const end = document.querySelector<HTMLElement>("[data-end]")!;
-  const drop = { at: 0, last: 0, frame: 0 };
-  function flow(now: number) {
-    const enter = clamp(1 - end.getBoundingClientRect().top / innerHeight);
-    const goal = clamp((enter - 0.5) / 0.4);
-    // Time-based, so it moves the same on 60 and 120 Hz screens.
-    const dt = drop.last ? Math.min(0.05, (now - drop.last) / 1000) : 0.016;
-    drop.last = now;
-    drop.at += (goal - drop.at) * (1 - Math.exp(-10 * dt));
-    const still = Math.abs(goal - drop.at) < 0.0005;
-    if (still) Object.assign(drop, { at: goal, last: 0 });
-
-    end.style.setProperty("--size", smooth(clamp(drop.at / 0.35)).toFixed(4));
-    end.style.setProperty("--split", smooth(clamp((drop.at - 0.35) / 0.65)).toFixed(4));
-    end.style.setProperty("--logo", smooth(clamp((drop.at - 0.75) / 0.25)).toFixed(4));
-    drop.frame = still ? 0 : requestAnimationFrame(flow);
-  }
-  const pour = () => { if (!drop.frame) drop.frame = requestAnimationFrame(flow); };
-  addEventListener("scroll", pour, { passive: true });
-  addEventListener("resize", pour);
-  pour();
-
-  // Tabbing to the links goes to the last page, where they are fully formed.
   onTab(end, () => scrollTo({ top: document.documentElement.scrollHeight }));
 
   addEventListener("scroll", wake, { passive: true });
