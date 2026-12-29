@@ -1,5 +1,6 @@
 import { again } from "./loop";
 import { onEducation } from "./opening";
+import { touching } from "./touch";
 
 // One scroll, one page. Touch and keyboard use the browser's own scroll snapping; wheels and
 // trackpads get help here, because their momentum would otherwise run through several pages.
@@ -48,27 +49,21 @@ if (end && again && panels.length) {
   };
 
   // The stand-in opening has arrived: carry on from the real one.
-  let touching = false;
   const restart = () => {
-    if (touching || scrollY < stops[stops.length - 1].top - 2) return;
+    if (touching() || scrollY < stops[stops.length - 1].top - 2) return;
     document.documentElement.classList.add("looped");
     scrollTo({ top: 0, behavior: "instant" });
     goal = 0;
   };
   addEventListener("scroll", restart, { passive: true });
-  addEventListener("touchstart", () => { touching = true; }, { passive: true });
   for (const type of ["touchend", "touchcancel"] as const)
-    addEventListener(type, (e) => {
-      touching = e.touches.length > 0;
-      restart();
-    }, { passive: true });
+    addEventListener(type, restart, { passive: true });
 
   // "Go to the bottom" means the last page, not once around.
   addEventListener("keydown", (e) => {
     if (e.key !== "End" && !(e.key === "ArrowDown" && e.metaKey)) return;
     e.preventDefault();
-    if (!onEducation())
-      scrollTo({ top: end.offsetTop, behavior: "smooth" });
+    if (!onEducation()) scrollTo({ top: end.offsetTop, behavior: "smooth" });
   });
 
   addEventListener("wheel", (e) => {

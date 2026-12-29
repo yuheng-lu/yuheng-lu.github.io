@@ -1,3 +1,5 @@
+import { touching } from "./touch";
+
 // Scroll choreography. Runs only while something is moving.
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -81,8 +83,7 @@ function start() {
   let hints = 0;
   let timer = setTimeout(hint, HINT.first);
   let peeks: Animation[] = [];
-  let touching = false;
-  const still = () => scrollY <= 4 && track.scrollLeft <= 4 && !document.hidden && !touching;
+  const still = () => scrollY <= 4 && track.scrollLeft <= 4 && !document.hidden && !touching();
   const peek = (els: HTMLElement[], to: string) => peeks = els.map((el) => el.animate([
     { translate: "0 0", easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" },
     { translate: to, offset: 0.42 },
@@ -103,13 +104,10 @@ function start() {
   }
   // A finger goes down: the hint steps aside, so the swipe has its snapping from the start.
   addEventListener("touchstart", () => {
-    touching = true;
     peeks.forEach((a) => a.cancel());
     peeks = [];
     track.style.scrollSnapType = "";
   }, { passive: true });
-  for (const type of ["touchend", "touchcancel"] as const)
-    addEventListener(type, () => { touching = false; }, { passive: true });
   const moved = () => {
     if (scrollY <= 4 && track.scrollLeft <= 4) return;
     clearTimeout(timer);

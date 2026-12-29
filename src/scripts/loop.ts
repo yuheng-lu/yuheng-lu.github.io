@@ -16,11 +16,13 @@ function build(opening: HTMLElement, end: HTMLElement) {
   document.body.append(again);
 
   // Phone toolbars come and go, and some browsers report the screen shorter than it gets.
-  // Remember the tallest it has been, so a page is never shorter than the screen.
+  // Remember the tallest it has been, so a page is never shorter than the screen. With a mouse
+  // there are no such toolbars, and a window made shorter really is shorter.
+  const phone = matchMedia("(pointer: coarse)");
   let width = 0;
   let tall = 0;
   const fit = () => {
-    if (innerWidth !== width) tall = 0;
+    if (innerWidth !== width || !phone.matches) tall = 0;
     width = innerWidth;
     if (innerHeight <= tall) return;
     tall = innerHeight;

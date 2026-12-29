@@ -1,3 +1,5 @@
+import { touching } from "./touch";
+
 // The opening is two pages side by side: the name, and education to its right.
 // Swiping and trackpads work natively; this adds the labels, arrow keys and smooth movement.
 const opening = document.querySelector<HTMLElement>("[data-opening]");
@@ -42,9 +44,7 @@ if (opening && track && education) {
   }, { passive: false });
 
   let swipe: { x: number; y: number; left: number; locked: boolean; vertical?: boolean } | null = null;
-  let touching = false;
   addEventListener("touchstart", (e) => {
-    touching = true;
     const { clientX: x, clientY: y } = e.touches[0];
     swipe = e.touches.length === 1 ? { x, y, left: track.scrollLeft, locked: onEducation() } : null;
   }, { passive: true });
@@ -64,18 +64,18 @@ if (opening && track && education) {
     rest = window.setTimeout(() => {
       const width = track.clientWidth;
       const left = track.scrollLeft;
-      if (touching || (left < 2 || left > width - 2)) return;
-      const from = swipe && swipe.left > width / 2 ? width : 0;
+      if (touching()) return;
+      const last = swipe;
+      swipe = null; // this swipe is over, however it ended
+      if (left < 2 || left > width - 2) return;
+      const from = last && last.left > width / 2 ? width : 0;
       const turned = Math.abs(left - from) > width * 0.15;
-      if (swipe ? turned === (from === 0) : left > width / 2) go.education();
+      if (last ? turned === (from === 0) : left > width / 2) go.education();
       else go.home();
     }, 160);
   };
   for (const type of ["touchend", "touchcancel"] as const)
-    addEventListener(type, (e) => {
-      touching = e.touches.length > 0;
-      settle();
-    }, { passive: true });
+    addEventListener(type, settle, { passive: true });
   track.addEventListener("scroll", settle, { passive: true });
 
   // Someone who left education by keyboard finds the name again when they come back up.
