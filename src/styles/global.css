@@ -90,6 +90,10 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
    --pin lets a page taller than the screen scroll to its end before pinning. */
 .motion .panel { position: sticky; top: var(--pin, 0px); margin-bottom: var(--rest); }
 
+/* One scroll moves one page. pages.ts adds a .stop for each page. */
+.motion { scroll-snap-type: y mandatory; }
+.stop { position: absolute; left: 0; width: 1px; pointer-events: none; scroll-snap-align: start; scroll-snap-stop: always; }
+
 /* Text that lights up along its lines as its page arrives; --p goes from 0 to 1. */
 .motion .fill {
   color: transparent;
@@ -110,5 +114,5 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
   .l { font-weight: 800 !important; transform: none !important; }
   .panel :is(h1, h3) { margin: 8px 0 !important; font-size: 28px !important; break-after: avoid; }
   .school, .job { break-inside: avoid; }
-  .way, .end { display: none !important; }
+  .way, .end, .stop { display: none !important; }
 }
