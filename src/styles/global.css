@@ -95,7 +95,7 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 .motion .panel { position: sticky; top: var(--pin, 0px); margin-bottom: var(--rest); }
 
 /* One scroll moves one page. pages.ts adds a .stop for each page. */
-.motion { scroll-snap-type: y mandatory; }
+.motion:not(.zoomed) { scroll-snap-type: y mandatory; }
 .stop { position: absolute; left: 0; width: 1px; pointer-events: none; scroll-snap-align: start; scroll-snap-stop: always; }
 
 /* The stand-in opening after the last page (loop.ts). */
@@ -115,7 +115,7 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 
 /* On paper: a plain dark-on-white document. !important, because it has to undo inline scroll styles. */
 @media print {
-  *, *::before, *::after { background: none !important; color: #282a36 !important; }
+  *, *::before, *::after { background: none !important; box-shadow: none !important; color: #282a36 !important; }
   .panel { position: static !important; margin: 0 !important; }
   .track, .education { display: block !important; height: auto !important; overflow: visible !important; }
   .panel .inner { display: block; height: auto !important; min-height: 0 !important; padding: 12px 0 !important; transform: none !important; }

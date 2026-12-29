@@ -1,6 +1,6 @@
 import { again } from "./loop";
-import { onEducation } from "./opening";
-import { touching } from "./touch";
+import { isVertical, touching } from "./input";
+import { onEducation, showName } from "./opening";
 
 // One scroll, one page. Touch and keyboard use the browser's own scroll snapping; wheels and
 // trackpads get help here, because their momentum would otherwise run through several pages.
@@ -49,15 +49,25 @@ if (end && again && panels.length) {
   };
 
   // The stand-in opening has arrived: carry on from the real one.
+  let dragging = false; // the mouse button is down, perhaps on the scrollbar
   const restart = () => {
-    if (touching() || scrollY < stops[stops.length - 1].top - 2) return;
+    if (touching() || dragging || scrollY < stops[stops.length - 1].top - 2) return;
     document.documentElement.classList.add("looped");
+    showName();
     scrollTo({ top: 0, behavior: "instant" });
     goal = 0;
   };
   addEventListener("scroll", restart, { passive: true });
   for (const type of ["touchend", "touchcancel"] as const)
     addEventListener(type, restart, { passive: true });
+  addEventListener("pointerdown", (e) => { dragging = e.pointerType === "mouse"; });
+  // Letting go of a scrollbar sends no "pointerup", so the next movement tells as well.
+  for (const type of ["pointerup", "pointermove"] as const)
+    addEventListener(type, (e) => {
+      if (!dragging || e.buttons) return;
+      dragging = false;
+      restart();
+    }, { passive: true });
 
   // "Go to the bottom" means the last page, not once around.
   addEventListener("keydown", (e) => {
@@ -67,8 +77,8 @@ if (end && again && panels.length) {
   });
 
   addEventListener("wheel", (e) => {
-    // Pinch zoom, and sideways swipes to education, stay with the browser.
-    if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || !e.deltaY) return;
+    // Zooming, and sideways swipes to education, stay with the browser.
+    if (!isVertical(e)) return;
     const now = performance.now();
     // On education the way down is locked (opening.ts), and what is left of this gesture should not count later.
     if (onEducation()) {

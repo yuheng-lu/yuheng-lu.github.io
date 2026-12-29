@@ -1,4 +1,4 @@
-import { touching } from "./touch";
+import { touching } from "./input";
 
 // Scroll choreography. Runs only while something is moving.
 

@@ -118,12 +118,22 @@ const experience = [
     scrollbar-width: none;
   }
   .hero, .education { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
-  /* After a lap, mobile toolbars are collapsed and the screen is taller. */
+  /* After a lap, mobile toolbars are collapsed and the screen is taller. Only the backgrounds grow:
+     the content keeps to the part that is visible with toolbars too. */
   :global(.looped) .track { height: max(100lvh, var(--tall, 0px)); }
-  .opening .inner { min-height: 100%; padding-bottom: var(--page-y); }
+  .opening .inner { min-height: 100vh; min-height: 100svh; padding-bottom: var(--page-y); }
   /* On a short screen education scrolls inside its own page. */
-  .education { overflow: hidden auto; overscroll-behavior-y: contain; touch-action: pan-x pinch-zoom; }
-  .education:global(.tall) { touch-action: auto; }
+  .education {
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden auto;
+    overscroll-behavior-y: contain;
+    box-shadow: 0 30vh 0 var(--paper); /* its background, below the toolbar line */
+  }
+  .education:global(.fits) { touch-action: pan-x pinch-zoom; }
+  /* Pinch-zoomed in: let the view move freely (input.ts). */
+  :global(.zoomed) .track { scroll-snap-type: none; }
+  :global(.zoomed) .education { overscroll-behavior: auto; }
   .hero { background: var(--ground); }
   .hero .inner { height: 100vh; height: 100svh; }
   .ways { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); }
