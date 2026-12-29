@@ -122,7 +122,8 @@ const experience = [
   :global(.looped) .track { height: max(100lvh, var(--tall, 0px)); }
   .opening .inner { min-height: 100%; padding-bottom: var(--page-y); }
   /* On a short screen education scrolls inside its own page. */
-  .education { overflow: hidden auto; overscroll-behavior-y: contain; }
+  .education { overflow: hidden auto; overscroll-behavior-y: contain; touch-action: pan-x pinch-zoom; }
+  .education:global(.tall) { touch-action: auto; }
   .hero { background: var(--ground); }
   .hero .inner { height: 100vh; height: 100svh; }
   .ways { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); }

@@ -35,6 +35,30 @@ if (opening && track && education) {
   addEventListener("scroll", lock, { passive: true });
   lock();
 
+  // Some phone browsers still scroll a page whose overflow is hidden, so vertical swipes are
+  // also cancelled here. On a short screen, education can scroll inside itself first.
+  new ResizeObserver(() =>
+    education.classList.toggle("tall", education.scrollHeight > education.clientHeight + 1),
+  ).observe(education);
+  let start: { x: number; y: number } | null = null;
+  let vertical: boolean | null = null; // decided by the first movement of each swipe
+  addEventListener("touchstart", (e) => {
+    start = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+    vertical = null;
+  }, { passive: true });
+  addEventListener("touchmove", (e) => {
+    if (!start || e.touches.length !== 1 || !document.documentElement.classList.contains("aside")) return;
+    const dx = e.touches[0].clientX - start.x;
+    const dy = e.touches[0].clientY - start.y;
+    if (!dx && !dy) return;
+    vertical ??= Math.abs(dy) > Math.abs(dx);
+    const room = dy < 0
+      ? education.scrollTop + education.clientHeight < education.scrollHeight - 1
+      : education.scrollTop > 0;
+    const inside = education.contains(e.target as Node);
+    if (vertical && !(room && inside) && e.cancelable) e.preventDefault();
+  }, { passive: false });
+
   addEventListener("keydown", (e) => {
     if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || scrollY > innerHeight / 2) return;
     // Browsers let keys move a locked page, so on education they only move education itself.
