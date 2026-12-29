@@ -94,6 +94,14 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 .motion { scroll-snap-type: y mandatory; }
 .stop { position: absolute; left: 0; width: 1px; pointer-events: none; scroll-snap-align: start; scroll-snap-stop: always; }
 
+/* Education is showing: no way down until the visitor goes back to the name. */
+html { scrollbar-gutter: stable; }
+.aside { overflow-y: hidden; }
+/* The stand-in opening after the last page (loop.ts). See-through, so the icons fly over it. */
+.motion .again { position: relative; min-height: 100vh; min-height: 100lvh; margin: 0; }
+.again .hero { background: none !important; scroll-snap-align: none !important; }
+.again .social { visibility: hidden; }
+
 /* Text that lights up along its lines as its page arrives; --p goes from 0 to 1. */
 .motion .fill {
   color: transparent;
@@ -109,10 +117,10 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 @media print {
   *, *::before, *::after { background: none !important; color: #282a36 !important; }
   .panel { position: static !important; margin: 0 !important; }
-  .track { display: block !important; overflow: visible !important; }
+  .track, .education { display: block !important; height: auto !important; overflow: visible !important; }
   .panel .inner { display: block; height: auto !important; min-height: 0 !important; padding: 12px 0 !important; transform: none !important; }
   .l { font-weight: 800 !important; transform: none !important; }
   .panel :is(h1, h3) { margin: 8px 0 !important; font-size: 28px !important; break-after: avoid; }
   .school, .job { break-inside: avoid; }
-  .way, .end, .stop { display: none !important; }
+  .way, .end, .stop, .again { display: none !important; }
 }

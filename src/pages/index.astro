@@ -109,11 +109,12 @@ const experience = [
 
 <style>
   /* Every section is a full-screen page that the next one slides over (see .panel in global.css). */
-  /* The opening holds two pages side by side. It fills the visible screen, and experience
-     waits right below it whichever of the two is showing. */
+  /* The opening holds two pages side by side and fills the visible screen. */
   :global(.motion) .opening { margin-bottom: 0; }
   .track {
     display: flex;
+    height: 100vh;
+    height: 100svh;
     overflow: auto hidden;
     scroll-snap-type: x mandatory;
     /* a swipe past the edge should not trigger the browser's back gesture */
@@ -121,8 +122,11 @@ const experience = [
     scrollbar-width: none;
   }
   .hero, .education { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
-  .opening .inner { height: 100%; min-height: 100vh; min-height: 100svh; padding-bottom: var(--page-y); }
-  /* If education is taller than the screen, the name still fits the first view. */
+  /* After a lap, mobile toolbars are collapsed and the screen is taller. */
+  :global(.looped) .track { height: 100lvh; }
+  .opening .inner { min-height: 100%; padding-bottom: var(--page-y); }
+  /* On a short screen education scrolls inside its own page. */
+  .education { overflow: hidden auto; overscroll-behavior-y: contain; }
   .hero { background: var(--ground); }
   .hero .inner { height: 100vh; height: 100svh; }
   .ways { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); }

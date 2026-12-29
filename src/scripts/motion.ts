@@ -142,7 +142,7 @@ function start() {
 
   // Tabbing to the links on the last page brings the whole page into view.
   const end = document.querySelector<HTMLElement>("[data-end]")!;
-  onTab(end, () => scrollTo({ top: document.documentElement.scrollHeight }));
+  onTab(end, () => scrollTo({ top: end.offsetTop }));
 
   addEventListener("scroll", wake, { passive: true });
   track.addEventListener("scroll", wake, { passive: true });
