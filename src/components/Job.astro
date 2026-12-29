@@ -1,0 +1,50 @@
+---
+import { EXTERNAL, NEW_TAB } from "../config";
+import Letters from "./Letters.astro";
+interface Props {
+  company: string;
+  link: string;
+  roles: { title: string; dates: string }[];
+  ground: string;
+  ink: string;
+  /** Colour of the role rows, when it differs from the name. */
+  roleInk?: string;
+}
+
+const { company, link, roles, ground, ink, roleInk = ink } = Astro.props;
+const longest = Math.max(...company.split(" ").map((w) => w.length));
+const lines = company.split(" ").length;
+---
+
+<li class="panel job" data-panel style={`--job:${ground};--job-ink:${ink};--role-ink:${roleInk};--chars:${longest};--lines:${lines}`}>
+  <div class="inner" data-inner>
+    <div class="top">
+      <span class="label" aria-hidden="true">experience</span>
+      <div class="rows">
+        {roles.map((r) => <p class="row"><span>{r.title}</span><span>{r.dates}</span></p>)}
+      </div>
+    </div>
+    <h3><a href={link} {...EXTERNAL} aria-label={`${company}, ${NEW_TAB}`}><Letters text={company} /></a></h3>
+  </div>
+</li>
+
+<style>
+  .job { background: var(--job); color: var(--job-ink); }
+  .job:last-of-type { margin-bottom: 0; }
+  .top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+    gap: var(--space-3) var(--space-4);
+    align-items: baseline;
+    color: var(--role-ink);
+  }
+  @media (max-width: 760px) { .top { grid-template-columns: minmax(0, 1fr); } }
+  h3 {
+    margin: 0;
+    /* a mono letter is 0.6em wide, so the longest word can be sized to fill the row exactly */
+    font-size: min(calc((100vw - 2 * var(--gutter)) / (var(--chars) * 0.6)), calc(62svh / var(--lines)));
+    line-height: 1.08;
+  }
+  a { text-decoration: none; }
+  h3 :global(.word) { display: block; width: fit-content; }
+</style>

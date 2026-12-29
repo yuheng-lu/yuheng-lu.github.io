@@ -1,13 +1,15 @@
 // Place any global data in this file.
 // You can import this data from anywhere in your site by using the `import` keyword.
 
-export const SITE_TITLE = "Yuheng Lu";
+// Shown in the browser tab. The full name stays in the description and structured data.
+export const SITE_TITLE = "i'm yuheng";
 export const SITE_DESCRIPTION =
-  "Yuheng Lu is a software engineer at Duolingo and an NYU Courant alumnus.";
+  "hi, i'm yuheng lu. i'm a software engineer at duolingo, previously at interactive brokers and tesla. i studied cs and math at nyu.";
 export const SITE_OWNER = "Yuheng Lu";
-export const SITE_URL = "https://yuheng-lu.github.io";
+/** Every outside link opens the same way, so visitors keep their place here. */
+export const EXTERNAL = { target: "_blank", rel: "noopener noreferrer" } as const;
+export const NEW_TAB = "opens in a new tab";
 export const SOCIAL_LINKS = [
   "https://github.com/Yuheng-Lu",
   "https://www.linkedin.com/in/yuheng-lu",
 ];
-export const TRANSITION_API = true;

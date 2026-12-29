@@ -1,10 +1,16 @@
 ---
 import BaseHead from "../components/BaseHead.astro";
 import Footer from "../components/Footer.astro";
-import { ClientRouter } from "astro:transitions";
-import TabTitleChange from "../components/TabTitleChange.astro";
+import { Font } from "astro:assets";
 
-import { SITE_TITLE, SITE_DESCRIPTION, TRANSITION_API } from "../config";
+import { SITE_TITLE, SITE_DESCRIPTION } from "../config";
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  ogType?: string;
+}
 
 const {
   image,
@@ -15,24 +21,27 @@ const {
 ---
 
 <!doctype html>
-<html lang="en" data-theme="dracula" class="dark">
+<html lang="en">
   <head>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
     <BaseHead title={title} description={description} image={image} ogType={ogType} />
-    {TRANSITION_API && <ClientRouter />}
+    <Font cssVariable="--font-mono" preload={[{ style: "normal" }]} />
+    <script is:inline>
+      // Before first paint, so the scroll sequence never shifts the layout.
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const root = document.documentElement;
+        root.classList.add("motion");
+        // If the scripts never arrive, fall back to the plain page.
+        setTimeout(() => { if (!root.dataset.moving) root.classList.remove("motion"); }, 4000);
+      }
+    </script>
   </head>
-  <body class="font-code">
-    <TabTitleChange /> 
-    <div class="bg-base-100 drawer lg:drawer-open">
-      <input id="my-drawer" type="checkbox" class="drawer-toggle" />
-      <div class="drawer-content bg-base-100">
-        <div class="md:flex md:justify-center">
-          <main class="p-6 pt-10 lg:max-w-[900px] max-w-[100vw]">
-            <slot />
-          </main>
-        </div>
-        <Footer />
-      </div>
-    </div>
+  <body>
+    <main><slot /></main>
+    <Footer />
+    <script>
+      import "../scripts/motion";
+      import "../scripts/opening";
+      import "../scripts/tab";
+    </script>
   </body>
 </html>

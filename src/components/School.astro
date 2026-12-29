@@ -1,0 +1,38 @@
+---
+import { EXTERNAL, NEW_TAB } from "../config";
+
+interface Props {
+  school: string;
+  link: string;
+  degrees: { title: string; honors?: string; dates: string }[];
+}
+
+const { school, link, degrees } = Astro.props;
+---
+
+<li class="school">
+  <h3><a class="sweep" href={link} {...EXTERNAL} aria-label={`${school}, ${NEW_TAB}`}><span class="fill" data-fill>{school}</span></a></h3>
+  <div class="rows">
+    {degrees.map((d) => (
+      <p class="row">
+        <span>{d.title}{d.honors && <>, <em>{d.honors}</em></>}</span>
+        <span>{d.dates}</span>
+      </p>
+    ))}
+  </div>
+</li>
+
+<style>
+  .school + .school { margin-top: clamp(var(--space-6), 9vh, 96px); }
+  h3 {
+    margin: 0 0 var(--space-2);
+    /* sized so the longest school name (27 letters) fills one line on wide screens */
+    font-size: clamp(30px, min(calc((100vw - 2 * var(--gutter)) / 15.6), 13svh), 150px);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  a { text-decoration: none; }
+  a:focus-visible { outline-color: var(--fill-on); }
+</style>

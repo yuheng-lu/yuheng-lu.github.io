@@ -2,11 +2,17 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
-<BaseLayout title = "404: Not Found" includeSidebar={false}>
-  <div class="text-center">
-    <h1 class="text-9xl font-bold mb-4">🙁</h1>
-    <h1 class="text-9xl font-bold mb-2">404</h1>
-    <h3 class="text-2xl">The page you're looking for couldn't be found.</h3>
-    <a class="btn btn-accent mt-9" href="/">Home</a>
+<BaseLayout title="404: Not Found">
+  <div class="lost">
+    <h1>🙁 404</h1>
+    <p>The page you're looking for couldn't be found.</p>
+    <a href="/">Home</a>
   </div>
 </BaseLayout>
+
+<style>
+  .lost { display: grid; align-content: center; gap: var(--space-3); min-height: calc(100vh - var(--footer)); min-height: calc(100svh - var(--footer)); padding: var(--space-6) var(--gutter); }
+  h1 { margin: 0; font-size: clamp(64px, 17vw, 260px); font-weight: 800; line-height: 1.05; }
+  p { margin: 0;  }
+  a { justify-self: start;  font-weight: 700; padding-block: var(--space-1); }
+</style>

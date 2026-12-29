@@ -1,0 +1,28 @@
+---
+// A label that says where you can go from here, with an arrow pointing the way.
+interface Props {
+  to: "home" | "education" | "experience";
+  label: string;
+}
+
+const { to, label } = Astro.props;
+const back = to === "home";
+---
+
+<a class:list={["way", back ? "left" : to === "education" ? "right" : "down"]} href={`#${to}`} data-go={to}>
+  <span>{label}</span>
+  <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h19M13 4l8 8-8 8" /></svg>
+</a>
+
+<style>
+  .way { display: inline-flex; align-items: center; gap: 0.6em; min-height: var(--target); text-decoration: none; }
+  .left { flex-direction: row-reverse; }
+  .arrow { width: 0.9em; height: 0.9em; fill: none; stroke: currentColor; stroke-width: 2.6; transition: translate var(--ease); }
+  .down .arrow { rotate: 90deg; }
+  .left .arrow { rotate: 180deg; }
+  @media (hover: hover) {
+    .right:hover .arrow { translate: 6px 0; }
+    .left:hover .arrow { translate: -6px 0; }
+    .down:hover .arrow { translate: 0 6px; }
+  }
+</style>

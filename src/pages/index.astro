@@ -1,160 +1,207 @@
 ---
+import { EXTERNAL, NEW_TAB } from "../config";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import TimeLineElement from "../components/cv/TimeLine.astro";
+import Letters from "../components/Letters.astro";
+import Way from "../components/Way.astro";
+import SocialLinks from "../components/SocialLinks.astro";
+import School from "../components/School.astro";
+import Job from "../components/Job.astro";
+
+const INK = "var(--ground)";
+const PAPER = "var(--paper)";
+
+const education = [
+  {
+    school: "nyu, courant institute",
+    link: "https://cs.nyu.edu",
+    degrees: [
+      { title: "m.s. in cs, ai track", honors: "joann and stanley benson fellow", dates: "jan 2024 -- may 2025" },
+      { title: "b.a. in math & cs", honors: "magna cum laude", dates: "sep 2020 -- dec 2023" },
+    ],
+  },
+  {
+    school: "beijing national day school",
+    link: "https://en.wikipedia.org/wiki/Beijing_National_Day_School",
+    degrees: [{ title: "high school diploma", dates: "sep 2017 -- may 2020" }],
+  },
+];
+
+// ground / ink: each job's full-screen colour field and the text on it.
+// Brand colours come from each company's own logo or site.
+const experience = [
+  {
+    company: "duolingo",
+    link: "https://www.duolingo.com/",
+    roles: [{ title: "software engineer", dates: "jan 2026 -- present" }],
+    ground: "#58CC02",
+    ink: INK,
+  },
+  {
+    company: "interactive brokers",
+    link: "https://www.interactivebrokers.com/",
+    roles: [
+      { title: "software engineer", dates: "jun 2025 -- jan 2026" },
+      { title: "software engineer intern", dates: "jun 2024 -- aug 2024" },
+    ],
+    ground: "#D81222",
+    ink: PAPER,
+  },
+  {
+    // Inverted, because it follows another red panel.
+    company: "tesla",
+    link: "https://www.tesla.com/",
+    roles: [{ title: "software engineer intern", dates: "jan 2025 -- may 2025" }],
+    ground: PAPER,
+    ink: "#E82127",
+    // The logo red is too light for small text on this ground.
+    roleInk: INK,
+  },
+  {
+    company: "borderless",
+    link: "https://www.borderless.so/",
+    roles: [{ title: "software engineer intern", dates: "jun 2023 -- aug 2023" }],
+    ground: "#103BD2",
+    ink: PAPER,
+  },
+];
 ---
 
-<BaseLayout sideBarActiveItemID="home">
-  <div class="pb-12 mt-5">
-    <div class="text-4xl py-1">🦉</div>
-    <h1 class="text-5xl font-bold">i'm yuheng lu</h1>
-    <div class="text-3xl py-3 font-bold">swe @
-      <a class="underline" style="text-decoration-color: #58CC02;" href="https://www.duolingo.com/">
-        duolingo
-      </a>
-    </div>
-    <div class="mt-8 flex flex-wrap gap-4">
-      <!-- LinkedIn -->
-      <a
-        class="btn inline-flex items-center gap-2"
-        href="https://www.linkedin.com/in/yuheng-lu"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="LinkedIn profile"
-      >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 24 24"
-          fill="currentColor"
-          class="h-5 w-5"
-          aria-hidden="true"
-        >
-          <path d="M4.98 3.5a2.5 2.5 0 11-.01 5.01 2.5 2.5 0 01.01-5.01zM3 8.98h4v12H3zM9 8.98h3.83v1.64h.05c.53-1 1.82-2.06 3.75-2.06 4.01 0 4.75 2.64 4.75 6.08v6.34h-4v-5.62c0-1.34-.02-3.06-1.87-3.06-1.87 0-2.16 1.46-2.16 2.96v5.72H9z"/>
-        </svg>
-      </a>
+<BaseLayout>
+  <div class="panel opening" data-panel data-opening>
+    <div class="track" data-track>
+      <section class="hero" id="home">
+        <div class="inner" data-inner>
+          <div class="intro">
+            <p>swe @ <a class="duo" href="https://www.duolingo.com/" {...EXTERNAL} aria-label={`duolingo, ${NEW_TAB}`}>duolingo</a></p>
+            <div class="social"><SocialLinks /></div>
+          </div>
+          <div data-lift>
+            <h1 aria-label="i'm yuheng"><Letters text="i'm yuheng" /></h1>
+            <nav class="ways" aria-label="sections">
+              <Way to="experience" label="experience" />
+              <Way to="education" label="education" />
+            </nav>
+          </div>
+        </div>
+      </section>
 
-      <!-- GitHub -->
-      <a
-        class="btn inline-flex items-center gap-2"
-        href="https://github.com/Yuheng-Lu"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="GitHub profile"
-      >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 24 24"
-          fill="currentColor"
-          class="h-5 w-5"
-          aria-hidden="true"
-        >
-          <path d="M12 .5C5.73.5.5 5.74.5 12.02c0 5.1 3.29 9.43 7.86 10.96.57.1.78-.25.78-.56v-2.1c-3.2.7-3.87-1.37-3.87-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.18 1.17a11.1 11.1 0 015.8 0c2.2-1.48 3.17-1.17 3.17-1.17.63 1.59.24 2.76.12 3.05.73.8 1.17 1.82 1.17 3.07 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.08.78 2.18v3.23c0 .31.2.67.79.56 4.56-1.53 7.85-5.86 7.85-10.96C23.5 5.74 18.27.5 12 .5z"/>
-        </svg>
-      </a>
+      <section class="education" id="education">
+        <div class="inner" data-inner>
+          <div class="ways">
+            <h2 class="label">education</h2>
+            <Way to="home" label="yuheng" />
+          </div>
+          <ul>{education.map((s) => <School {...s} />)}</ul>
+        </div>
+      </section>
     </div>
   </div>
 
-  <div class="mb-5">
-    <div class="text-3xl w-full font-bold">education</div>
-  </div>
-  <div class="time-line-container grid gap-4 mb-10">
-    <TimeLineElement
-      company = "nyu, courant institute"
-      companyLink = "https://cs.nyu.edu"
-      title="m.s. in cs, ai track"
-      titleEmphasis="joann and stanley benson fellow"
-      subtitle="jan 2024 -- may 2025"
-    />
-    <TimeLineElement
-      company = "nyu, courant institute"
-      companyLink = "https://cs.nyu.edu"
-      title="b.a. in math & cs"
-      titleEmphasis="magna cum laude"
-      subtitle="sep 2020 -- dec 2023"
-    />
-    <TimeLineElement
-      company = "beijing national day school"
-      companyLink = "https://en.wikipedia.org/wiki/Beijing_National_Day_School"
-      title="high school diploma"
-      subtitle="sep 2017 -- may 2020"
-    />
-  </div>
+  <section class="experience" id="experience">
+    <h2 class="sr-only">experience</h2>
+    <ul class="stack">{experience.map((j) => <Job {...j} />)}</ul>
+  </section>
 
-  <div class="mb-5">
-    <div class="text-3xl w-full font-bold">experience</div>
-  </div>
-  <div class="time-line-container mb-10">
-    <TimeLineElement
-      company="duolingo"
-      companyLink="https://www.duolingo.com/"
-      title="software engineer"
-      subtitle="jan 2026 -- present"/>
-    <TimeLineElement
-      company="interactive brokers"
-      companyLink="https://www.interactivebrokers.com/"
-      underlineColor="#D81222"
-      title="software engineer"
-      subtitle="jun 2025 -- jan 2026"/>
-    <TimeLineElement
-      company="tesla"
-      companyLink="https://www.tesla.com/"
-      underlineColor="#E91B22"
-      title="software engineer intern"
-      subtitle="jan 2025 -- may 2025"/>
-    <TimeLineElement
-      company="interactive brokers"
-      companyLink="https://www.interactivebrokers.com/"
-      underlineColor="#D81222"
-      title="software engineer intern"
-      subtitle="jun 2024 -- aug 2024"/>
-    <TimeLineElement
-      company="borderless"
-      companyLink="https://www.borderless.so/"
-      underlineColor="#00BFFF"
-      title="software engineer intern"
-      subtitle="jun 2023 –- aug 2023"
-      location="new york, ny"/>
-  </div>
-
-
+  <section class="end" aria-label="links" data-end>
+    <svg class="sr-only" aria-hidden="true">
+      <!-- Blurs the discs together, then sharpens the edge, so they merge and split like liquid. -->
+      <filter id="liquid" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+        <feGaussianBlur stdDeviation="16" />
+        <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10.5" />
+      </filter>
+    </svg>
+    <div class="liquid" aria-hidden="true"><span></span><span></span></div>
+    <SocialLinks />
+  </section>
 </BaseLayout>
-<!-- "That's it!" message -->
-<div id="thats-it" class="hidden-message">
-  that's it 🫥
-</div>
 
-<!-- Scroll detection script -->
-<script>
-  let timeoutId: ReturnType<typeof setTimeout> | undefined; // To keep track of the timeout
-
-  document.addEventListener("scroll", () => {
-    const thatsItMessage = document.getElementById("thats-it");
-    const scrollPosition = window.innerHeight + window.scrollY;
-    const pageHeight = document.body.offsetHeight;
-
-    if (scrollPosition >= pageHeight - 10) { // Adjust threshold as needed
-      thatsItMessage!.style.opacity = "1"; // Show the message
-
-      // Clear any existing timeout to prevent premature hiding
-      if (timeoutId) {
-        clearTimeout(timeoutId);
-      }
-
-      // Set a timeout to hide the message after 2 seconds
-      timeoutId = setTimeout(() => {
-        thatsItMessage!.style.opacity = "0"; // Hide the message
-      }, 1000);
-    }
-  });
-</script>
-
-<!-- Styling -->
 <style>
-  .hidden-message {
-    text-align: center;
-    font-size: 1rem; /* Adjusted font size */
-    opacity: 0;
-    transition: opacity 0.5s ease-in-out;
-    margin-top: 20px;
-    padding: 20px;
+  /* Every section is a full-screen page that the next one slides over (see .panel in global.css). */
+  /* The opening holds two pages side by side. It fills the visible screen, and experience
+     waits right below it whichever of the two is showing. */
+  :global(.motion) .opening { margin-bottom: 0; }
+  .track {
+    display: flex;
+    overflow: auto hidden;
+    scroll-snap-type: x mandatory;
+    /* a swipe past the edge should not trigger the browser's back gesture */
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .hero, .education { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+  .opening .inner { height: 100%; min-height: 100vh; min-height: 100svh; padding-bottom: var(--page-y); }
+  /* If education is taller than the screen, the name still fits the first view. */
+  .hero { background: var(--ground); }
+  .hero .inner { height: 100vh; height: 100svh; }
+  .ways { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); }
+  .hero .ways { margin-top: var(--space-2); }
+  .education { --fill-on: var(--ground); --fill-off: #868ba5; background: var(--paper); color: var(--ground); }
+  .education .inner { gap: var(--space-6); }
+  h1 {
+    margin: 0;
+    font-size: calc((100vw - 2 * var(--gutter)) / 6.05);
+    line-height: 1.1;
+    letter-spacing: 0;
+  }
+  .intro { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+  .intro p { margin: 0; white-space: nowrap; font-size: min(var(--title), 5.8vw); font-weight: 700; line-height: 1.2; }
+  .duo { display: inline-flex; align-items: center; min-height: var(--target); text-decoration-color: #58cc02; }
+  .social { display: flex; gap: var(--space-1); margin-right: -10px; }
+
+  ul { margin: 0; padding: 0; list-style: none; }
+  /* Paints above the pages pinned behind it. */
+  .experience, .end { position: relative; background: var(--ground); }
+  /* lets the last panel rest before it leaves */
+  .stack::after { content: ""; display: block; height: var(--rest); }
+
+  /* One drop swells, stretches and splits into the two links. motion.ts drives --size, --split
+     and --logo; at their defaults everything is simply in place. */
+  .end {
+    --disc: clamp(120px, 17vw, 240px);
+    --icon: calc(var(--disc) * 0.5);
+    --shift: calc(var(--disc) * 0.64 * var(--split, 1));
+    display: grid;
+    place-items: center;
+    /* With the footer this is one screen (plus 1px for rounding), so the last job is fully gone.
+       lvh, because mobile toolbars are collapsed by the time anyone gets here. */
+    height: calc(100vh - var(--footer) + 1px);
+    height: calc(100lvh - var(--footer) + 1px);
+    padding-top: var(--footer);
+    overflow: clip;
+  }
+  .liquid, .end > :global(a) { grid-area: 1 / 1; }
+  .liquid { display: grid; place-items: center; width: calc(var(--disc) * 2.8); height: calc(var(--disc) * 1.5); filter: url(#liquid); }
+  .liquid span {
+    grid-area: 1 / 1;
+    width: var(--disc);
+    height: var(--disc);
+    border-radius: 50%;
+    background: var(--paper);
+    translate: var(--shift);
+    transform: scale(var(--size, 1));
+    transition: scale var(--ease);
+  }
+  .liquid span:first-child, .end > :global(a:first-of-type) { --shift: calc(var(--disc) * -0.64 * var(--split, 1)); }
+  .end > :global(a) {
+    width: var(--disc);
+    height: var(--disc);
+    border-radius: 50%;
+    color: var(--ground);
+    transform: translateX(var(--shift));
+  }
+  .end > :global(a:focus-visible) { outline-color: var(--paper); }
+  .end > :global(a) :global(svg) { opacity: var(--logo, 1); }
+  @media (hover: hover) {
+    .end:has(> :global(a:first-of-type:hover)) .liquid span:first-child,
+    .end:has(> :global(a:last-of-type:hover)) .liquid span:last-child { scale: 1.08; }
+  }
+
+  @media (max-width: 760px) {
+    h1 { font-size: calc((100vw - 2 * var(--gutter)) / 3.65); }
+    h1 :global(.word:first-child) { display: block; }
+  }
+  @media (max-height: 480px) {
+    h1 { font-size: min(14vw, 24svh); }
+    h1 :global(.word:first-child) { display: inline-block; }
   }
 </style>

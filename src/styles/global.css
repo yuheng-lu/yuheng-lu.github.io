@@ -1,13 +1,114 @@
-@import "tailwindcss";
-@plugin "daisyui" {
-  themes: dracula --default;
-  logs: false;
+:root {
+  color-scheme: dark;
+
+  /* Colour: two neutrals. Any other colour on the site is a company's own brand colour. */
+  --ground: #282a36;
+  --paper: #f8f8f2;
+
+  /* Type: one family, two text sizes, three weights (500 text, 700 titles, 800 display).
+     Display names are the exception: they are sized to fill the row. rem, so browser font settings apply. */
+  --text: clamp(1.0625rem, 0.8rem + 0.8vw, 1.5rem);
+  --title: clamp(1.5rem, 1.1rem + 1.2vw, 2.25rem);
+
+  /* Space: multiples of 8px. */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-6: 48px;
+  --page-y: clamp(var(--space-3), 4vw, 56px);
+  --gutter: max(clamp(20px, 4vw, 64px), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  --footer: 72px;
+
+  /* Motion: how long a page rests before the next one arrives, and one easing that never bounces. */
+  --rest: 20vh;
+  --ease: 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Smallest comfortable touch target. */
+  --target: 44px;
 }
 
-@theme {
-  --font-code: "JetBrains Mono", monospace;
+/* Native cross-page fade; no client-side router needed. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
 }
 
-.time-line-container > div:last-child .education__time > .education__line {
-  display: none;
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--paper);
+  font: 500 var(--text)/1.5 var(--font-mono);
+  font-variant-ligatures: none;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+}
+
+a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+/* Hover never adds a colour: text links get a heavier line, names get a line that sweeps in, icons swell. */
+.sweep {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0% 0.055em no-repeat;
+  transition: background-size var(--ease);
+}
+@media (hover: hover) {
+  a:hover { text-decoration-thickness: 4px; }
+  a:hover .sweep, a.sweep:hover { background-size: 100% 0.055em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --ease: 0s; }
+}
+
+a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+
+.letters { font-weight: 800; }
+/* The opening name starts thin and gains weight on load; starting here avoids a flash of bold. */
+.motion .hero .letters { font-weight: 100; }
+.word { display: inline-block; white-space: nowrap; }
+.l { display: inline-block; }
+
+.label { margin: 0; font-size: var(--title); font-weight: 700; line-height: 1.2; }
+/* A fact on the left, its dates on the right; stacks when there is no room. */
+.row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--space-4); margin: 0; }
+.rows { display: grid; gap: var(--space-2); }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* A full-screen page: details on top, name along the bottom. */
+.panel { overflow: clip; }
+.panel .inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100vh;
+  min-height: 100lvh;
+  padding: var(--page-y) var(--gutter);
+  /* keep the name clear of mobile browser toolbars */
+  padding-bottom: calc(var(--page-y) + 100lvh - 100svh);
+}
+/* Each page pins while the next slides over it; the margin is how long it rests first.
+   --pin lets a page taller than the screen scroll to its end before pinning. */
+.motion .panel { position: sticky; top: var(--pin, 0px); margin-bottom: var(--rest); }
+
+/* Text that lights up along its lines as its page arrives; --p goes from 0 to 1. */
+.motion .fill {
+  color: transparent;
+  background: linear-gradient(var(--fill-on), var(--fill-on)) 0 0 / calc(var(--p, 0) * 100%) 100% no-repeat, var(--fill-off);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+@media (forced-colors: active) {
+  .motion .fill { color: CanvasText; background: none; }
+}
+
+/* On paper: a plain dark-on-white document. !important, because it has to undo inline scroll styles. */
+@media print {
+  *, *::before, *::after { background: none !important; color: #282a36 !important; }
+  .panel { position: static !important; margin: 0 !important; }
+  .track { display: block !important; overflow: visible !important; }
+  .panel .inner { display: block; height: auto !important; min-height: 0 !important; padding: 12px 0 !important; transform: none !important; }
+  .l { font-weight: 800 !important; transform: none !important; }
+  .panel :is(h1, h3) { margin: 8px 0 !important; font-size: 28px !important; break-after: avoid; }
+  .school, .job { break-inside: avoid; }
+  .way, .end { display: none !important; }
 }

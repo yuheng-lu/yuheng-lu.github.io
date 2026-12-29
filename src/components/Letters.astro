@@ -1,0 +1,15 @@
+---
+// Splits a name into one span per letter so weights can ripple through it.
+// JetBrains Mono keeps the same letter width at every weight, so nothing reflows.
+// The parent element should carry an aria-label with the full text.
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+const words = text.split(" ");
+---
+
+<span class="letters" aria-hidden="true" data-letters set:html={words
+  .map((w) => `<span class="word sweep">${[...w].map((c) => `<span class="l">${c}</span>`).join("")}</span>`)
+  .join(" ")} />
