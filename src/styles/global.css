@@ -6,9 +6,10 @@
   --paper: #f8f8f2;
 
   /* Type: one family, two text sizes, three weights (500 text, 700 titles, 800 display).
-     Display names are the exception: they are sized to fill the row. rem, so browser font settings apply. */
+     Display names fill the row, up to --display on wide screens. rem, so browser font settings apply. */
   --text: clamp(1.0625rem, 0.8rem + 0.8vw, 1.5rem);
   --title: clamp(1.5rem, 1.1rem + 1.2vw, 2.25rem);
+  --display: 13.5rem;
 
   /* Space: multiples of 8px. */
   --space-1: 8px;
