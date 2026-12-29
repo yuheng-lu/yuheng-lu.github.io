@@ -12,11 +12,9 @@ interface Props {
 }
 
 const { company, link, roles, ground, ink, roleInk = ink } = Astro.props;
-const longest = Math.max(...company.split(" ").map((w) => w.length));
-const lines = company.split(" ").length;
 ---
 
-<li class="panel job" data-panel style={`--job:${ground};--job-ink:${ink};--role-ink:${roleInk};--chars:${longest};--lines:${lines}`}>
+<li class="panel job" data-panel style={`--job:${ground};--job-ink:${ink};--role-ink:${roleInk}`}>
   <div class="inner" data-inner>
     <div class="top">
       <span class="label" aria-hidden="true">experience</span>
@@ -41,8 +39,7 @@ const lines = company.split(" ").length;
   @media (max-width: 760px) { .top { grid-template-columns: minmax(0, 1fr); } }
   h3 {
     margin: 0;
-    /* a mono letter is 0.6em wide, so the longest word can be sized to fill the row exactly, until it hits the cap */
-    font-size: min(calc((100vw - 2 * var(--gutter)) / (var(--chars) * 0.6)), calc(62svh / var(--lines)), var(--display));
+    font-size: var(--display);
     line-height: 1.08;
   }
   a { text-decoration: none; }

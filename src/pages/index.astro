@@ -131,7 +131,7 @@ const experience = [
   .education .inner { gap: var(--space-6); }
   h1 {
     margin: 0;
-    font-size: min(calc((100vw - 2 * var(--gutter)) / 6.05), var(--display));
+    font-size: var(--display);
     line-height: 1.1;
     letter-spacing: 0;
   }
@@ -145,13 +145,4 @@ const experience = [
   .experience { position: relative; background: var(--ground); }
   /* lets the last panel rest before it leaves */
   .stack::after { content: ""; display: block; height: var(--rest); }
-
-  @media (max-width: 760px) {
-    h1 { font-size: calc((100vw - 2 * var(--gutter)) / 3.65); }
-    h1 :global(.word:first-child) { display: block; }
-  }
-  @media (max-height: 480px) {
-    h1 { font-size: min(14vw, 24svh); }
-    h1 :global(.word:first-child) { display: inline-block; }
-  }
 </style>

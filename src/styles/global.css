@@ -6,10 +6,9 @@
   --paper: #f8f8f2;
 
   /* Type: one family, two text sizes, three weights (500 text, 700 titles, 800 display).
-     Display names fill the row, up to --display on wide screens. rem, so browser font settings apply. */
+     rem, so browser font settings apply. */
   --text: clamp(1.0625rem, 0.8rem + 0.8vw, 1.5rem);
   --title: clamp(1.5rem, 1.1rem + 1.2vw, 2.25rem);
-  --display: clamp(9rem, 10vw, 12rem);
 
   /* Space: multiples of 8px. */
   --space-1: 8px;
@@ -20,6 +19,10 @@
   --page-y: clamp(var(--space-3), 4vw, 56px);
   --gutter: max(clamp(20px, 4vw, 64px), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
   --footer: 72px;
+
+  /* Every display name shares one size. A mono letter is 0.6em wide, so the longest word
+     (interactive, 11 letters) takes 6.6em: it fits the row, and the rest follow. */
+  --display: min(calc((100vw - 2 * var(--gutter)) / 6.7), clamp(9rem, 10vw, 12rem), 24svh);
 
   /* Motion: how long a page rests before the next one arrives, and one easing that never bounces. */
   --rest: 20vh;
