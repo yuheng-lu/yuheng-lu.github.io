@@ -17,6 +17,22 @@ function build(opening: HTMLElement, end: HTMLElement) {
 
   const links = Array.from(end.querySelectorAll<HTMLElement>("a"));
   const places = Array.from(again.querySelectorAll<SVGElement>(".social svg"));
+  const footer = document.querySelector<HTMLElement>("footer");
+
+  // Phone toolbars come and go, and some browsers report the screen shorter than it gets.
+  // Remember the tallest it has been, so a page is never shorter than the screen.
+  let width = 0;
+  let tall = 0;
+  const fit = () => {
+    if (innerWidth !== width) tall = 0;
+    width = innerWidth;
+    if (innerHeight <= tall) return;
+    tall = innerHeight;
+    document.documentElement.style.setProperty("--tall", `${tall}px`);
+  };
+  addEventListener("resize", fit);
+  fit();
+
   let from = 0;
   let to = 1;
   let flights: { el: HTMLElement; x: number; y: number; dx: number; dy: number; scale: number }[] = [];
@@ -41,6 +57,9 @@ function build(opening: HTMLElement, end: HTMLElement) {
     frame = 0;
     const t = Math.min(1, Math.max(0, (scrollY - from) / (to - from)));
     const p = t * t * (3 - 2 * t);
+    // Nothing of the next page shows while the last one rests, and the two never overlap.
+    again.style.opacity = String(Math.min(1, Math.max(0, (t - 0.3) / 0.4)));
+    if (footer) footer.style.opacity = String(Math.min(1, Math.max(0, 1 - (t - 0.08) / 0.2)));
     flights.forEach(({ el, dx, dy, scale }) => {
       // The page itself moves up by t; adding that back keeps the icons on their own path.
       el.style.transform = t === 0 ? "" :

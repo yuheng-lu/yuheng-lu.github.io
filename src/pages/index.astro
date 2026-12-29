@@ -123,7 +123,7 @@ const experience = [
   }
   .hero, .education { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
   /* After a lap, mobile toolbars are collapsed and the screen is taller. */
-  :global(.looped) .track { height: 100lvh; }
+  :global(.looped) .track { height: max(100lvh, var(--tall, 0px)); }
   .opening .inner { min-height: 100%; padding-bottom: var(--page-y); }
   /* On a short screen education scrolls inside its own page. */
   .education { overflow: hidden auto; overscroll-behavior-y: contain; }
@@ -160,7 +160,7 @@ const experience = [
     /* With the footer this is one screen (plus 1px for rounding), so the last job is fully gone.
        lvh, because mobile toolbars are collapsed by the time anyone gets here. */
     height: calc(100vh - var(--footer) + 1px);
-    height: calc(100lvh - var(--footer) + 1px);
+    height: calc(max(100lvh, var(--tall, 0px)) - var(--footer) + 1px);
     padding-top: var(--footer);
   }
   @media (hover: hover) { .end > :global(a:hover) :global(svg) { scale: 1.08; } }

@@ -98,7 +98,7 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 html { scrollbar-gutter: stable; }
 .aside { overflow-y: hidden; }
 /* The stand-in opening after the last page (loop.ts). See-through, so the icons fly over it. */
-.motion .again { position: relative; min-height: 100vh; min-height: 100lvh; margin: 0; }
+.motion .again { position: relative; min-height: 100vh; min-height: max(100lvh, var(--tall, 0px)); margin: 0; }
 .again .hero { background: none !important; scroll-snap-align: none !important; }
 .again .social { visibility: hidden; }
 
