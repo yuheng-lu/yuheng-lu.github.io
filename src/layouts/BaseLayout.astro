@@ -10,6 +10,8 @@ interface Props {
   description?: string;
   image?: string;
   ogType?: string;
+  /** Gives the footer a full screen of its own. */
+  endPage?: boolean;
 }
 
 const {
@@ -17,6 +19,7 @@ const {
   title = SITE_TITLE,
   description = SITE_DESCRIPTION,
   ogType,
+  endPage,
 } = Astro.props;
 ---
 
@@ -37,7 +40,7 @@ const {
   </head>
   <body>
     <main><slot /></main>
-    <Footer />
+    <Footer page={endPage} />
     <script>
       import "../scripts/loop"; // first: the others count its page
       import "../scripts/motion";

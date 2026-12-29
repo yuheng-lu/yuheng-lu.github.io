@@ -1,5 +1,23 @@
-<footer>&copy; 2027 ylu</footer>
+---
+interface Props {
+  /** Fills the screen as a last page of its own. */
+  page?: boolean;
+}
+
+const { page = false } = Astro.props;
+---
+
+<footer class:list={{ page }} data-end={page ? "" : undefined}>&copy; 2027 ylu</footer>
 
 <style>
   footer { display: grid; place-items: center; height: var(--footer); padding: 0 var(--gutter); font-size: 1rem; }
+  /* lvh, because mobile toolbars are collapsed by the time anyone gets here; --tall is the real
+     screen height (loop.ts). Plus 1px for rounding, so the page above is fully gone. */
+  .page {
+    position: relative;
+    height: calc(100vh + 1px);
+    height: calc(max(100lvh, var(--tall, 0px)) + 1px);
+    background: var(--ground);
+  }
+  @media print { .page { height: var(--footer); } }
 </style>

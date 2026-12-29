@@ -97,10 +97,9 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 /* Education is showing: no way down until the visitor goes back to the name. */
 html { scrollbar-gutter: stable; }
 .aside { overflow-y: hidden; }
-/* The stand-in opening after the last page (loop.ts). See-through, so the icons fly over it. */
+/* The stand-in opening after the last page (loop.ts). */
 .motion .again { position: relative; min-height: 100vh; min-height: max(100lvh, var(--tall, 0px)); margin: 0; }
-.again .hero { background: none !important; scroll-snap-align: none !important; }
-.again .social { visibility: hidden; }
+.again .hero { scroll-snap-align: none !important; }
 
 /* Text that lights up along its lines as its page arrives; --p goes from 0 to 1. */
 .motion .fill {
@@ -122,5 +121,5 @@ html { scrollbar-gutter: stable; }
   .l { font-weight: 800 !important; transform: none !important; }
   .panel :is(h1, h3) { margin: 8px 0 !important; font-size: 28px !important; break-after: avoid; }
   .school, .job { break-inside: avoid; }
-  .way, .end, .stop, .again { display: none !important; }
+  .way, .stop, .again { display: none !important; }
 }
