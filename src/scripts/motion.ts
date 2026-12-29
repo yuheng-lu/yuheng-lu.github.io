@@ -80,8 +80,10 @@ function start() {
   const below = [panels[1].el, ...all("[data-lift]")];
   let hints = 0;
   let timer = setTimeout(hint, HINT.first);
-  const still = () => scrollY <= 4 && track.scrollLeft <= 4 && !document.hidden;
-  const peek = (els: HTMLElement[], to: string) => els.map((el) => el.animate([
+  let peeks: Animation[] = [];
+  let touching = false;
+  const still = () => scrollY <= 4 && track.scrollLeft <= 4 && !document.hidden && !touching;
+  const peek = (els: HTMLElement[], to: string) => peeks = els.map((el) => el.animate([
     { translate: "0 0", easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" },
     { translate: to, offset: 0.42 },
     { translate: to, offset: 0.58, easing: "cubic-bezier(0.6, 0, 0.3, 1)" },
@@ -99,6 +101,15 @@ function start() {
       }, HINT.gap);
     } else timer = setTimeout(hint, HINT.every);
   }
+  // A finger goes down: the hint steps aside, so the swipe has its snapping from the start.
+  addEventListener("touchstart", () => {
+    touching = true;
+    peeks.forEach((a) => a.cancel());
+    peeks = [];
+    track.style.scrollSnapType = "";
+  }, { passive: true });
+  for (const type of ["touchend", "touchcancel"] as const)
+    addEventListener(type, () => { touching = false; }, { passive: true });
   const moved = () => {
     if (scrollY <= 4 && track.scrollLeft <= 4) return;
     clearTimeout(timer);

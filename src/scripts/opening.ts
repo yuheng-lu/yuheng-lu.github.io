@@ -2,8 +2,11 @@
 // Swiping and trackpads work natively; this adds the labels, arrow keys and smooth movement.
 const opening = document.querySelector<HTMLElement>("[data-opening]");
 const track = opening?.querySelector<HTMLElement>("[data-track]");
-
 const education = track?.querySelector<HTMLElement>("#education");
+
+/** Education is a side room: the way down is only open from the name. */
+export const onEducation = () =>
+  !!track && track.scrollLeft > track.clientWidth / 2 && scrollY < innerHeight / 2;
 
 if (opening && track && education) {
   const behavior = (): ScrollBehavior =>
@@ -22,50 +25,71 @@ if (opening && track && education) {
       go[a.dataset.go as keyof typeof go]();
     }));
 
-  // Education is a side room: the way down is only open from the name.
-  const lock = () => {
-    const aside = track.scrollLeft > track.clientWidth / 2;
-    const here = scrollY < innerHeight / 2;
-    document.documentElement.classList.toggle("aside", aside && here);
-    // Someone who left by keyboard finds the name again when they come back up.
-    if (aside && scrollY >= opening.offsetHeight - 2 && !track.contains(document.activeElement))
-      track.scrollTo({ left: 0, behavior: "instant" });
-  };
-  track.addEventListener("scroll", lock, { passive: true });
-  addEventListener("scroll", lock, { passive: true });
-  lock();
-
-  // Some phone browsers still scroll a page whose overflow is hidden, so vertical swipes are
-  // also cancelled here. On a short screen, education can scroll inside itself first.
+  // The lock works by cancelling input, never by changing styles: phone browsers drop a swipe
+  // when the page's scroll settings change under it.
+  // On a short screen education scrolls inside itself, so that is let through while it can move.
   new ResizeObserver(() =>
     education.classList.toggle("tall", education.scrollHeight > education.clientHeight + 1),
   ).observe(education);
-  let start: { x: number; y: number } | null = null;
-  let vertical: boolean | null = null; // decided by the first movement of each swipe
+  const canMove = (down: boolean, target: EventTarget | null) =>
+    education.contains(target as Node) && (down
+      ? education.scrollTop + education.clientHeight < education.scrollHeight - 1
+      : education.scrollTop > 0);
+
+  addEventListener("wheel", (e) => {
+    if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || !onEducation()) return;
+    if (!canMove(e.deltaY > 0, e.target)) e.preventDefault();
+  }, { passive: false });
+
+  let swipe: { x: number; y: number; left: number; locked: boolean; vertical?: boolean } | null = null;
+  let touching = false;
   addEventListener("touchstart", (e) => {
-    start = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
-    vertical = null;
+    touching = true;
+    const { clientX: x, clientY: y } = e.touches[0];
+    swipe = e.touches.length === 1 ? { x, y, left: track.scrollLeft, locked: onEducation() } : null;
   }, { passive: true });
   addEventListener("touchmove", (e) => {
-    if (!start || e.touches.length !== 1 || !document.documentElement.classList.contains("aside")) return;
-    const dx = e.touches[0].clientX - start.x;
-    const dy = e.touches[0].clientY - start.y;
-    if (!dx && !dy) return;
-    vertical ??= Math.abs(dy) > Math.abs(dx);
-    const room = dy < 0
-      ? education.scrollTop + education.clientHeight < education.scrollHeight - 1
-      : education.scrollTop > 0;
-    const inside = education.contains(e.target as Node);
-    if (vertical && !(room && inside) && e.cancelable) e.preventDefault();
+    if (!swipe?.locked) return;
+    const dx = e.touches[0].clientX - swipe.x;
+    const dy = e.touches[0].clientY - swipe.y;
+    if (swipe.vertical === undefined && Math.max(Math.abs(dx), Math.abs(dy)) < 4) return;
+    swipe.vertical ??= Math.abs(dy) > Math.abs(dx);
+    if (swipe.vertical && !canMove(dy < 0, e.target) && e.cancelable) e.preventDefault();
   }, { passive: false });
+
+  // Snapping should always finish a swipe. If a browser leaves one half way, finish it here.
+  let rest = 0;
+  const settle = () => {
+    clearTimeout(rest);
+    rest = window.setTimeout(() => {
+      const width = track.clientWidth;
+      const left = track.scrollLeft;
+      if (touching || (left < 2 || left > width - 2)) return;
+      const from = swipe && swipe.left > width / 2 ? width : 0;
+      const turned = Math.abs(left - from) > width * 0.15;
+      if (swipe ? turned === (from === 0) : left > width / 2) go.education();
+      else go.home();
+    }, 160);
+  };
+  for (const type of ["touchend", "touchcancel"] as const)
+    addEventListener(type, (e) => {
+      touching = e.touches.length > 0;
+      settle();
+    }, { passive: true });
+  track.addEventListener("scroll", settle, { passive: true });
+
+  // Someone who left education by keyboard finds the name again when they come back up.
+  addEventListener("scroll", () => {
+    if (track.scrollLeft > 0 && scrollY >= opening.offsetHeight - 2 && !track.contains(document.activeElement))
+      track.scrollTo({ left: 0, behavior: "instant" });
+  }, { passive: true });
 
   addEventListener("keydown", (e) => {
     if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || scrollY > innerHeight / 2) return;
-    // Browsers let keys move a locked page, so on education they only move education itself.
+    // On education, keys only move education itself.
     const step = { ArrowDown: 60, ArrowUp: -60, PageDown: 300, PageUp: -300, " ": 300, Home: -1e4 }[e.key];
-    if (step && document.documentElement.classList.contains("aside")) {
-      education.scrollBy({ top: step, behavior: behavior() });
-    } else if (e.key === "ArrowRight") go.education();
+    if (step && onEducation()) education.scrollBy({ top: step, behavior: behavior() });
+    else if (e.key === "ArrowRight") go.education();
     else if (e.key === "ArrowLeft") go.home();
     else return;
     e.preventDefault();

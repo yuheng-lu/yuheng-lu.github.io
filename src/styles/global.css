@@ -98,10 +98,6 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 .motion { scroll-snap-type: y mandatory; }
 .stop { position: absolute; left: 0; width: 1px; pointer-events: none; scroll-snap-align: start; scroll-snap-stop: always; }
 
-/* Education is showing: no way down until the visitor goes back to the name. */
-html { scrollbar-gutter: stable; }
-.aside { overflow-y: hidden; }
-.aside body { touch-action: pan-x pinch-zoom; }
 /* The stand-in opening after the last page (loop.ts). */
 .motion .again { position: relative; min-height: 100vh; min-height: max(100lvh, var(--tall, 0px)); margin: 0; }
 .again .hero { scroll-snap-align: none !important; }

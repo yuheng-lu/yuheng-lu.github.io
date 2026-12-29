@@ -1,4 +1,5 @@
 import { again } from "./loop";
+import { onEducation } from "./opening";
 
 // One scroll, one page. Touch and keyboard use the browser's own scroll snapping; wheels and
 // trackpads get help here, because their momentum would otherwise run through several pages.
@@ -66,7 +67,7 @@ if (end && again && panels.length) {
   addEventListener("keydown", (e) => {
     if (e.key !== "End" && !(e.key === "ArrowDown" && e.metaKey)) return;
     e.preventDefault();
-    if (!document.documentElement.classList.contains("aside"))
+    if (!onEducation())
       scrollTo({ top: end.offsetTop, behavior: "smooth" });
   });
 
@@ -74,8 +75,8 @@ if (end && again && panels.length) {
     // Pinch zoom, and sideways swipes to education, stay with the browser.
     if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || !e.deltaY) return;
     const now = performance.now();
-    // On education the page is locked, and what is left of this gesture should not count later.
-    if (document.documentElement.classList.contains("aside")) {
+    // On education the way down is locked (opening.ts), and what is left of this gesture should not count later.
+    if (onEducation()) {
       spent = true;
       last = now;
       return;
